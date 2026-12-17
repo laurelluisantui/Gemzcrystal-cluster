@@ -22,11 +22,11 @@ describe('ClubStore events CRUD', () => {
     const e = s.addEvent(newEvent());
     expect(s.getState().events).toHaveLength(1);
     s.updateEvent(e.id, { title: 'Gel-X fill' });
-    expect(s.getState().events[0].title).toBe('Gel-X fill');
+    expect(s.getState().events[0]!.title).toBe('Gel-X fill');
     s.moveEvent(e.id, 30 * 60_000);
-    expect(s.getState().events[0].start).toBe(iso('2026-12-16', 9.5));
+    expect(s.getState().events[0]!.start).toBe(iso('2026-12-16', 9.5));
     s.moveEvent(e.id, 0, 90 * 60_000);
-    expect(s.getState().events[0].end).toBe(iso('2026-12-16', 11));
+    expect(s.getState().events[0]!.end).toBe(iso('2026-12-16', 11));
     s.deleteEvent(e.id);
     expect(s.getState().events).toHaveLength(0);
   });
@@ -40,7 +40,7 @@ describe('ClubStore events CRUD', () => {
     const e = s.addEvent({ ...newEvent(), bookingSource: 'external', status: 'confirmed' });
     expect(e.status).toBe('tentative');
     s.updateEvent(e.id, { status: 'confirmed', confirmationReceived: true });
-    expect(s.getState().events[0].status).toBe('confirmed');
+    expect(s.getState().events[0]!.status).toBe('confirmed');
   });
 });
 
@@ -86,10 +86,10 @@ describe('pipeline', () => {
   it('moves creators between stages and logs activity; protects non-empty stages', () => {
     const s = new ClubStore('me', new MemoryStorage(), TZ, 'empty');
     const c = s.addCreator({ name: 'Test Artist' });
-    const target = s.getState().stages[3];
+    const target = s.getState().stages[3]!;
     s.moveCreatorToStage(c.id, target.id);
-    expect(s.getState().creators[0].stageId).toBe(target.id);
-    expect(s.getState().activities[0].summary).toBe(`Moved to ${target.name}`);
+    expect(s.getState().creators[0]!.stageId).toBe(target.id);
+    expect(s.getState().activities[0]!.summary).toBe(`Moved to ${target.name}`);
     expect(s.deleteStage(target.id)).toBe(false);
     const extra = s.addStage('VIP');
     expect(s.deleteStage(extra.id)).toBe(true);
@@ -101,7 +101,7 @@ describe('pipeline', () => {
 describe('guest invitations', () => {
   it('shares only selected fields and never private notes or contacts', () => {
     const s = new ClubStore('me', new MemoryStorage(), TZ, 'demo');
-    const trade = s.getState().trades[0];
+    const trade = s.getState().trades[0]!;
     const creator = s.getState().creators.find((c) => c.id === trade.creatorId)!;
     s.updateCreator(creator.id, { email: 'secret@example.com', phone: '555-0100' });
     s.setPrivateNote(creator.id, 'TOP SECRET NOTE');
@@ -121,7 +121,7 @@ describe('guest invitations', () => {
   });
   it('rejects expired, revoked and unknown tokens', () => {
     const s = new ClubStore('me', new MemoryStorage(), TZ, 'demo');
-    const c = s.getState().creators[0];
+    const c = s.getState().creators[0]!;
     const inv = s.createInvitation(c.id, { sharedFields: ['name'], days: 1 });
     expect(resolveGuestView(s.getState(), inv.token, new Date(Date.now() + 2 * 86_400_000))).toEqual({ ok: false, reason: 'expired' });
     s.setInvitationStatus(inv.id, 'revoked');

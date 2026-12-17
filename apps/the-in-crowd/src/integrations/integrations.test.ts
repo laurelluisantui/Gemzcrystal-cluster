@@ -6,7 +6,7 @@ describe('integration adapters', () => {
   it('report not connected honestly and never pretend to sync', async () => {
     const g = new GoogleCalendarAdapter();
     expect(g.state().status).toBe('not_connected');
-    const res = await g.push([toGooglePayload(buildDemoState('o', 'America/Chicago').events[0], 'America/Chicago')]);
+    const res = await g.push([toGooglePayload(buildDemoState('o', 'America/Chicago').events[0]!, 'America/Chicago')]);
     expect(res[0]).toMatchObject({ ok: false, skipped: 'not_connected' });
     expect(new LosAdapter().state().status).toBe('not_connected');
   });

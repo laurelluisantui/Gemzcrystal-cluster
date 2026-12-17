@@ -26,7 +26,7 @@ describe('date keys & weekdays', () => {
     const g = monthGrid('2026-12-17');
     expect(g).toHaveLength(42);
     expect(g[0]).toBe('2026-11-30');
-    expect(weekdayOf(g[0])).toBe(1);
+    expect(weekdayOf(g[0]!)).toBe(1);
   });
   it('formats ranges across years', () => {
     expect(formatRange('2026-12-14', '2026-12-20')).toBe('Dec 14 – Dec 20, 2026');

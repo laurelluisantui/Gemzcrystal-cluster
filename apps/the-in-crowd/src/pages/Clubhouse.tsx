@@ -75,7 +75,7 @@ export default function Clubhouse({ initialView }: { initialView?: View }) {
       return { days, from: cursor, to: addDays(cursor, 14) };
     }
     const g = monthGrid(cursor);
-    return { days: g, from: g[0], to: addDays(g[41], 1) };
+    return { days: g, from: g[0]!, to: addDays(g[41]!, 1) };
   }, [view, cursor]);
 
   const occurrences = useMemo(
@@ -282,7 +282,7 @@ export default function Clubhouse({ initialView }: { initialView?: View }) {
   );
 }
 
-function Rail({ onAction }: { onAction?: () => void }) {
+function Rail({ onAction }: { onAction?: (() => void) | undefined }) {
   const { openNew } = useEditor();
   return (
     <>
@@ -298,7 +298,7 @@ function Rail({ onAction }: { onAction?: () => void }) {
   );
 }
 
-function LineupMini({ onAction }: { onAction?: () => void }) {
+function LineupMini({ onAction }: { onAction?: (() => void) | undefined }) {
   const state = useClub();
   const store = useStore();
   const { openNew } = useEditor();

@@ -35,17 +35,17 @@ describe('layoutDay (overlap layout)', () => {
     const occ = expandOccurrences([ev('a', '2026-12-16', 9, 11), ev('b', '2026-12-16', 10, 12), ev('c', '2026-12-16', 11, 13), ev('d', '2026-12-16', 14, 15)], f, t, TZ);
     const l = layoutDay(occ, '2026-12-16', TZ);
     const byId = Object.fromEntries(l.map((p) => [p.occ.event.id, p]));
-    expect(byId.a.cols).toBe(2);
-    expect(byId.b.col).toBe(1);
-    expect(byId.c.col).toBe(0); // reuses column freed by a
-    expect(byId.d.cols).toBe(1);
+    expect(byId['a']!.cols).toBe(2);
+    expect(byId['b']!.col).toBe(1);
+    expect(byId['c']!.col).toBe(0); // reuses column freed by a
+    expect(byId['d']!.cols).toBe(1);
   });
   it('splits events that cross midnight', () => {
     const e = { ...ev('late', '2026-12-16', 22, 23), end: new Date(zonedToUtc('2026-12-17', 60, TZ)).toISOString() };
     const [f, t] = range('2026-12-16', '2026-12-18');
     const occ = expandOccurrences([e], f, t, TZ);
-    const d1 = layoutDay(occ, '2026-12-16', TZ)[0];
-    const d2 = layoutDay(occ, '2026-12-17', TZ)[0];
+    const d1 = layoutDay(occ, '2026-12-16', TZ)[0]!;
+    const d2 = layoutDay(occ, '2026-12-17', TZ)[0]!;
     expect(d1.continuesAfter).toBe(true);
     expect(d1.bottom).toBe(24 * 60);
     expect(d2.continuesBefore).toBe(true);

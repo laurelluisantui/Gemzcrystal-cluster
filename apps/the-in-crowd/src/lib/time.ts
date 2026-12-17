@@ -59,12 +59,12 @@ export function zonedParts(instant: Date | number | string, tz: string): ZonedPa
     if (p.type !== 'literal') out[p.type] = Number(p.value);
   }
   return {
-    year: out.year,
-    month: out.month,
-    day: out.day,
-    hour: out.hour === 24 ? 0 : out.hour,
-    minute: out.minute,
-    second: out.second,
+    year: out['year'] ?? 0,
+    month: out['month'] ?? 1,
+    day: out['day'] ?? 1,
+    hour: out['hour'] === 24 ? 0 : (out['hour'] ?? 0),
+    minute: out['minute'] ?? 0,
+    second: out['second'] ?? 0,
   };
 }
 
@@ -173,19 +173,19 @@ const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 const MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function weekdayShort(key: DateKey): string {
-  return WD_SHORT[weekdayOf(key)];
+  return WD_SHORT[weekdayOf(key)] ?? '';
 }
 export function weekdayLong(key: DateKey): string {
-  return WD_LONG[weekdayOf(key)];
+  return WD_LONG[weekdayOf(key)] ?? '';
 }
 export function dayNum(key: DateKey): number {
   return parseKey(key).d;
 }
 export function monthShort(key: DateKey): string {
-  return MONTH_SHORT[parseKey(key).m - 1];
+  return MONTH_SHORT[parseKey(key).m - 1] ?? '';
 }
 export function monthLong(key: DateKey): string {
-  return MONTH_LONG[parseKey(key).m - 1];
+  return MONTH_LONG[parseKey(key).m - 1] ?? '';
 }
 
 /** "Dec 15 – Dec 21, 2026" / "Dec 29, 2026 – Jan 4, 2027" */

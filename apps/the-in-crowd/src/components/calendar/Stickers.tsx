@@ -38,9 +38,10 @@ export function StickerLayer({ weekStart }: { weekStart: DateKey }) {
   function key(e: KeyboardEvent, s: Sticker) {
     const step = e.shiftKey ? 0.05 : 0.01;
     const map: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-    if (map[e.key]) {
+    const d = map[e.key];
+    if (d) {
       e.preventDefault();
-      store.updateSticker(s.id, { x: s.x + map[e.key][0], y: s.y + map[e.key][1] });
+      store.updateSticker(s.id, { x: s.x + d[0], y: s.y + d[1] });
     } else if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
       remove(s);

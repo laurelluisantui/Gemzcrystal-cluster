@@ -6,16 +6,16 @@ import type { Category, ClubState, Invitation, Trade } from './types';
 
 export interface GuestView {
   hostName: string;
-  guestFirstName?: string;
-  message?: string;
+  guestFirstName?: string | undefined;
+  message?: string | undefined;
   trade?: {
     youProvide: string;
     youProvideValue: number;
     youReceive: string;
     youReceiveValue: number;
     cashNote: string;
-    proposedDates?: DateKey[];
-    deliverables?: { title: string; owedBy: 'you' | 'host'; due?: DateKey; done: boolean }[];
+    proposedDates?: DateKey[] | undefined;
+    deliverables?: { title: string; owedBy: 'you' | 'host'; due?: DateKey | undefined; done: boolean }[] | undefined;
     status: Trade['status'];
   };
   expiresAt: string;
@@ -167,7 +167,7 @@ export function computeInsights(state: ClubState, now: Date = new Date()): Insig
 
 // ---------------- Social links (no scraping — parse the pasted URL only) ----------------
 
-export function parseSocialUrl(input: string): { platform: 'instagram' | 'tiktok' | 'other'; handle?: string; url: string } | null {
+export function parseSocialUrl(input: string): { platform: 'instagram' | 'tiktok' | 'other'; handle?: string | undefined; url: string } | null {
   const raw = input.trim();
   if (!raw) return null;
   if (/^@?[A-Za-z0-9._]{2,30}$/.test(raw) && !raw.includes('://')) return { platform: 'other', handle: raw.replace(/^@/, ''), url: raw };

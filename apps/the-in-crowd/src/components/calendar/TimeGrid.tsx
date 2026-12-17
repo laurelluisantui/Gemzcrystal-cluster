@@ -66,7 +66,7 @@ export function TimeGrid({
     const targetDayIdx = clamp(dayIdx + dayDelta, 0, days.length - 1);
     const startMinOfDay = p.continuesBefore ? 0 : p.top;
     const newStartMin = clamp(startMinOfDay + minDelta, 0, 24 * 60 - 15);
-    const newStart = zonedToUtc(days[targetDayIdx], newStartMin, tz);
+    const newStart = zonedToUtc(days[targetDayIdx]!, newStartMin, tz);
     const delta = newStart - occ.start;
     if (!delta) return;
     store.moveEvent(occ.event.id, delta);

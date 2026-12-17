@@ -13,7 +13,7 @@ export function createBrowserStore(ownerId = DEMO_OWNER_ID): ClubStore {
   return new ClubStore(ownerId, storage, tz, 'demo');
 }
 
-export function ClubProvider({ store, children }: { store?: ClubStore; children: ReactNode }) {
+export function ClubProvider({ store, children }: { store?: ClubStore | undefined; children: ReactNode }) {
   const value = useMemo(() => store ?? createBrowserStore(), [store]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -89,7 +89,7 @@ function ProfileRow({ collapsed }: { collapsed?: boolean }) {
   );
 }
 
-export function QuickAddGrid({ onPick }: { onPick?: () => void }) {
+export function QuickAddGrid({ onPick }: { onPick?: (() => void) | undefined }) {
   const { openNew } = useEditor();
   return (
     <div className="grid grid-cols-3 gap-2">

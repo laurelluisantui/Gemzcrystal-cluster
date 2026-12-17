@@ -18,8 +18,8 @@ export interface GoogleEventPayload {
   externalId: string; // In Crowd event id
   googleEventId: string;
   summary: string;
-  description?: string;
-  location?: string;
+  description?: string | undefined;
+  location?: string | undefined;
   start: { dateTime?: string; date?: string; timeZone: string };
   end: { dateTime?: string; date?: string; timeZone: string };
   status: 'tentative' | 'confirmed' | 'cancelled';

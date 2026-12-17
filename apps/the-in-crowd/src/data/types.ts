@@ -11,8 +11,8 @@ export type BookingSource = 'internal' | 'external';
 export interface Recurrence {
   freq: 'daily' | 'weekly' | 'monthly';
   interval: number; // every N units
-  until?: DateKey; // inclusive, in owner tz
-  count?: number;
+  until?: DateKey | undefined; // inclusive, in owner tz
+  count?: number | undefined;
 }
 
 export interface ImageRef {
@@ -27,33 +27,33 @@ export interface CalendarEvent {
   ownerId: ID;
   title: string;
   category: Category;
-  emoji?: string;
-  color?: string; // custom hex overrides category color
+  emoji?: string | undefined;
+  color?: string | undefined; // custom hex overrides category color
   allDay: boolean;
   /** UTC ISO. For all-day events, the start of startDate in owner tz. */
   start: string;
   /** UTC ISO, exclusive. */
   end: string;
   /** all-day only: inclusive date keys */
-  startDate?: DateKey;
-  endDate?: DateKey;
-  provider?: string;
-  creatorId?: ID;
-  location?: string;
-  cost?: number; // actual cash cost (USD)
-  notes?: string;
+  startDate?: DateKey | undefined;
+  endDate?: DateKey | undefined;
+  provider?: string | undefined;
+  creatorId?: ID | undefined;
+  location?: string | undefined;
+  cost?: number | undefined; // actual cash cost (USD)
+  notes?: string | undefined;
   status: EventStatus;
   bookingSource: BookingSource;
-  bookingLink?: string;
+  bookingLink?: string | undefined;
   /** user explicitly recorded that an external booking was confirmed */
-  confirmationReceived?: boolean;
+  confirmationReceived?: boolean | undefined;
   reminders: number[]; // minutes before start
-  recurrence?: Recurrence;
+  recurrence?: Recurrence | undefined;
   /** occurrence start ISO strings removed from a series */
-  exdates?: string[];
+  exdates?: string[] | undefined;
   images: ImageRef[];
-  tradeId?: ID;
-  googleEventId?: string; // stable mapping for sync
+  tradeId?: ID | undefined;
+  googleEventId?: string | undefined; // stable mapping for sync
   createdAt: string;
   updatedAt: string;
 }
@@ -129,32 +129,32 @@ export interface Creator {
   id: ID;
   ownerId: ID;
   name: string;
-  businessName?: string;
+  businessName?: string | undefined;
   category: CreatorCategory;
   specialties: string[];
-  instagram?: string; // handle without @
-  tiktok?: string; // handle without @
-  website?: string;
-  bookingLink?: string;
-  phone?: string;
-  email?: string;
-  location?: string;
-  rates?: string;
+  instagram?: string | undefined; // handle without @
+  tiktok?: string | undefined; // handle without @
+  website?: string | undefined;
+  bookingLink?: string | undefined;
+  phone?: string | undefined;
+  email?: string | undefined;
+  location?: string | undefined;
+  rates?: string | undefined;
   portfolio: ImageRef[];
   tags: string[];
   favorite: boolean;
-  rating?: number; // 1-5 personal experience
-  collabPreferences?: string;
-  servicesICanOffer?: string;
-  servicesIWant?: string;
+  rating?: number | undefined; // 1-5 personal experience
+  collabPreferences?: string | undefined;
+  servicesICanOffer?: string | undefined;
+  servicesIWant?: string | undefined;
   stageId: ID;
   priority: 'low' | 'medium' | 'high';
-  proposedCollab?: string;
-  nextAction?: string;
-  lastContact?: DateKey;
-  nextFollowUp?: DateKey;
+  proposedCollab?: string | undefined;
+  nextAction?: string | undefined;
+  lastContact?: DateKey | undefined;
+  nextFollowUp?: DateKey | undefined;
   avatarColor: string;
-  isDemo?: boolean;
+  isDemo?: boolean | undefined;
   createdAt: string;
   updatedAt: string;
 }
@@ -179,7 +179,7 @@ export interface PipelineStage {
 export interface Activity {
   id: ID;
   ownerId: ID;
-  creatorId?: ID;
+  creatorId?: ID | undefined;
   kind: 'stage_change' | 'note' | 'message' | 'trade' | 'event' | 'follow_up' | 'created';
   summary: string;
   at: string;
@@ -190,8 +190,8 @@ export interface Task {
   ownerId: ID;
   title: string;
   done: boolean;
-  due?: DateKey;
-  creatorId?: ID;
+  due?: DateKey | undefined;
+  creatorId?: ID | undefined;
   createdAt: string;
 }
 
@@ -201,7 +201,7 @@ export interface Deliverable {
   id: ID;
   title: string;
   owedBy: 'me' | 'them';
-  due?: DateKey;
+  due?: DateKey | undefined;
   done: boolean;
 }
 
@@ -221,9 +221,9 @@ export interface Trade {
   deliverables: Deliverable[];
   myFulfilled: boolean;
   theirFulfilled: boolean;
-  contentRequirements?: string;
-  recurring?: string;
-  notes?: string;
+  contentRequirements?: string | undefined;
+  recurring?: string | undefined;
+  notes?: string | undefined;
   createdAt: string;
   updatedAt: string;
 }
@@ -263,11 +263,11 @@ export interface Invitation {
   id: ID;
   ownerId: ID;
   creatorId: ID;
-  tradeId?: ID;
+  tradeId?: ID | undefined;
   /** Demo: raw token. Supabase: only a SHA-256 hash is stored server-side. */
   token: string;
   sharedFields: ShareableField[];
-  message?: string;
+  message?: string | undefined;
   expiresAt: string;
   status: 'sent' | 'viewed' | 'accepted' | 'declined' | 'revoked';
   createdAt: string;
@@ -276,11 +276,11 @@ export interface Invitation {
 export interface BoardItem {
   id: ID;
   kind: 'image' | 'link';
-  src?: string;
-  url?: string;
-  caption?: string;
-  attachedEventId?: ID;
-  attachedCreatorId?: ID;
+  src?: string | undefined;
+  url?: string | undefined;
+  caption?: string | undefined;
+  attachedEventId?: ID | undefined;
+  attachedCreatorId?: ID | undefined;
 }
 
 export interface Board {
@@ -297,12 +297,12 @@ export interface ContentOpportunity {
   ownerId: ID;
   title: string;
   type: ContentType;
-  eventId?: ID;
-  creatorId?: ID;
-  due?: DateKey;
+  eventId?: ID | undefined;
+  creatorId?: ID | undefined;
+  due?: DateKey | undefined;
   status: 'idea' | 'planned' | 'shot' | 'edited' | 'posted';
-  brandTags?: string;
-  usagePermission?: string;
+  brandTags?: string | undefined;
+  usagePermission?: string | undefined;
   approval: 'not_needed' | 'pending' | 'approved';
   createdAt: string;
 }

@@ -243,8 +243,9 @@ export class ClubStore {
       favorite: false,
       priority: 'medium',
       avatarColor: pickColor(input.name),
+      // Skip keys explicitly set to undefined so they don't wipe the defaults above.
+      ...(Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined)) as typeof input),
       stageId: input.stageId ?? this.state.stages[0]?.id ?? '',
-      ...input,
       name: input.name.trim(),
       id: uid('cr'),
       ownerId: this.ownerId,
@@ -313,7 +314,10 @@ export class ClubStore {
       const i = sorted.findIndex((x) => x.id === id);
       const j = i + dir;
       if (i < 0 || j < 0 || j >= sorted.length) return s;
-      [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
+      const a = sorted[i]!;
+      const b = sorted[j]!;
+      sorted[i] = b;
+      sorted[j] = a;
       return { ...s, stages: sorted.map((x, k) => ({ ...x, position: k })) };
     });
   }
@@ -394,7 +398,7 @@ export class ClubStore {
   }
 
   // ---------- invitations (The Guest List) ----------
-  createInvitation(creatorId: ID, opts: { tradeId?: ID; sharedFields: ShareableField[]; message?: string; days?: number }): Invitation {
+  createInvitation(creatorId: ID, opts: { tradeId?: ID | undefined; sharedFields: ShareableField[]; message?: string | undefined; days?: number | undefined }): Invitation {
     const inv: Invitation = {
       id: uid('inv'),
       ownerId: this.ownerId,
@@ -483,8 +487,8 @@ export function normalizeStatus<T extends Pick<CalendarEvent, 'status' | 'bookin
 }
 
 const PALETTE = ['#F49AC2', '#C9BAF5', '#DDF477', '#FFD9C2', '#F7B7D2', '#E3DAFB', '#ECF9B5', '#FBC0B2'];
-export function pickColor(seed: string) {
+export function pickColor(seed: string): string {
   let h = 0;
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return PALETTE[h % PALETTE.length];
+  return PALETTE[h % PALETTE.length] ?? '#F49AC2';
 }

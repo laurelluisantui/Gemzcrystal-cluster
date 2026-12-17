@@ -1,6 +1,6 @@
 export type ConnectionState =
   | { status: 'not_connected'; reason: string }
-  | { status: 'connected'; account: string; lastSyncAt?: string }
+  | { status: 'connected'; account: string; lastSyncAt?: string | undefined }
   | { status: 'error'; message: string };
 
 export interface IntegrationAdapter<TPayload> {
@@ -15,7 +15,7 @@ export interface IntegrationAdapter<TPayload> {
 export interface SyncResult {
   externalId: string;
   ok: boolean;
-  remoteId?: string;
-  skipped?: 'duplicate' | 'not_connected';
-  error?: string;
+  remoteId?: string | undefined;
+  skipped?: 'duplicate' | 'not_connected' | undefined;
+  error?: string | undefined;
 }

@@ -140,7 +140,7 @@ export default function Lineup() {
                       </p>
                     )}
                     <div className="mt-2 flex items-center justify-between gap-1">
-                      <button className="btn-icon h-8 w-8" disabled={i === 0} onClick={() => moveTo(c, stages[i - 1])} aria-label={`Move ${c.name} back to ${stages[i - 1]?.name ?? ''}`}>
+                      <button className="btn-icon h-8 w-8" disabled={i === 0} onClick={() => moveTo(c, stages[i - 1]!)} aria-label={`Move ${c.name} back to ${stages[i - 1]?.name ?? ''}`}>
                         <ArrowLeft size={16} />
                       </button>
                       <label className="sr-only" htmlFor={`mv-${c.id}`}>
@@ -153,7 +153,7 @@ export default function Lineup() {
                           </option>
                         ))}
                       </select>
-                      <button className="btn-icon h-8 w-8" disabled={i === stages.length - 1} onClick={() => moveTo(c, stages[i + 1])} aria-label={`Move ${c.name} forward to ${stages[i + 1]?.name ?? ''}`}>
+                      <button className="btn-icon h-8 w-8" disabled={i === stages.length - 1} onClick={() => moveTo(c, stages[i + 1]!)} aria-label={`Move ${c.name} forward to ${stages[i + 1]?.name ?? ''}`}>
                         <ArrowRight size={16} />
                       </button>
                     </div>
