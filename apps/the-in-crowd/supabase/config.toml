@@ -1,0 +1,16 @@
+# Minimal Supabase CLI config for local development (`supabase start`).
+project_id = "the-in-crowd"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[storage]
+file_size_limit = "8MiB"

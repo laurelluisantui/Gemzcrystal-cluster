@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (mirrors references/design-tokens.json) ---------- */
+:root {
+  --ink: #171717;
+  --cream: #f8e9d9;
+  --pink: #f49ac2;
+  --hot-pink: #d72570;
+  --lilac: #c9baf5;
+  --lime: #ddf477;
+  --coral: #ef6243;
+  --canvas: #fde8ef;
+  --hour: 56px;
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--hot-pink);
+    outline-offset: 2px;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .zebra-bg {
+    background-color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23171717'%3E%3Cpath d='M-10 8 C20 -2 40 22 70 10 C90 2 110 16 130 6 L130 18 C110 28 90 14 70 24 C40 36 20 12 -10 22Z'/%3E%3Cpath d='M-10 48 C14 38 34 60 62 50 C88 40 104 58 130 46 L130 56 C104 68 88 52 62 62 C34 72 14 52 -10 60Z'/%3E%3Cpath d='M-10 88 C22 78 42 100 74 88 C96 80 112 94 130 86 L130 98 C112 106 96 92 74 102 C42 114 22 92 -10 100Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+  .canvas-bg {
+    background: radial-gradient(1200px 400px at 20% -10%, #ffe7f1 0%, transparent 60%), linear-gradient(180deg, #fdeef3, #fbe3ec);
+  }
+  .card {
+    @apply rounded-2xl bg-white/80 shadow-card ring-1 ring-black/5 backdrop-blur;
+  }
+  .panel {
+    @apply rounded-3xl bg-[#FFF5F8] ring-1 ring-pink/30;
+  }
+  .btn {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-pink-hot text-white shadow-card hover:bg-pink-deep;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-white hover:bg-ink-soft;
+  }
+  .btn-soft {
+    @apply btn bg-white text-ink ring-1 ring-black/10 hover:bg-blush;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-black/5;
+  }
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink hover:bg-black/5;
+  }
+  .input {
+    @apply min-h-[40px] w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-ink placeholder:text-black/40 focus:border-pink-hot focus:outline-none focus:ring-2 focus:ring-pink/40;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-black/60;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .heading {
+    @apply font-display text-3xl leading-tight text-ink md:text-4xl;
+  }
+  .polaroid {
+    @apply rounded-sm bg-white p-1.5 pb-5 shadow-polaroid;
+  }
+  .tape {
+    @apply absolute -top-2 left-1/2 h-4 w-10 -translate-x-1/2 rotate-[-4deg] bg-lime/80;
+  }
+  .hour-line {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--hour) - 1px), rgba(215, 37, 112, 0.12) calc(var(--hour) - 1px), rgba(215, 37, 112, 0.12) var(--hour));
+  }
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(23, 23, 23, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215, 37, 112, 0.35) transparent;
+}
